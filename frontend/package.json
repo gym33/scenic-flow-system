@@ -1,0 +1,21 @@
+{
+  "name": "scenic-flow-frontend",
+  "version": "1.0.0",
+  "description": "景区客流分析系统前端 - Vue3 + Vite + ECharts，含 SSE 实时推送",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5173"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "echarts": "^5.5.0",
+    "vue": "^3.4.27",
+    "vue-router": "^4.3.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "vite": "^5.2.11"
+  }
+}

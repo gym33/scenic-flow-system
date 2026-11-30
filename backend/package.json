@@ -1,0 +1,21 @@
+{
+  "name": "scenic-flow-backend",
+  "version": "1.0.0",
+  "description": "景区客流分析系统后端 - Express + Mongoose，支持时序聚合与 SSE 实时推送",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed/seed.js",
+    "seed:reset": "node src/seed/seed.js --drop",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.1"
+  }
+}

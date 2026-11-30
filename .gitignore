@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+dist/
+frontend/dist/
+backend/dist/
+
+# 环境与日志
+.env
+.env.local
+*.log
+server.log
+server.err.log
+
+# 本地数据
+mongo-data/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 覆盖率
+coverage/
+.nyc_output/

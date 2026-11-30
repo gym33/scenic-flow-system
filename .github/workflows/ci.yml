@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Install backend deps
+        working-directory: backend
+        run: npm ci
+
+      - name: Seed demo data
+        working-directory: backend
+        run: node src/seed/seed.js --drop
+        env:
+          MONGO_URI: mongodb://127.0.0.1:27017
+          DB_NAME: scenic_flow_ci
+          PORT: 3000
+          FLOW_SIM_INTERVAL: 0
+
+      - name: Run API tests
+        working-directory: backend
+        run: npm test
+        env:
+          MONGO_URI: mongodb://127.0.0.1:27017
+          DB_NAME: scenic_flow_ci
+          PORT: 3000
+          FLOW_SIM_INTERVAL: 0
+
+      - name: Install frontend deps
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
