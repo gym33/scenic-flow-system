@@ -1,3 +1,4 @@
+![CI](https://github.com/gym33/scenic-flow-system/actions/workflows/ci.yml/badge.svg)
 # 景区客流分析系统
 
 基于 MongoDB 时序集合与聚合管线的景区客流分析平台：Vue3 + Express + MongoDB，覆盖总览驾驶舱、客流地图、分时分析、销售分析、告警中心与景点管理，并通过 **SSE 实时推送** 展示新进客流。
